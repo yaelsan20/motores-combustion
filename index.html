@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motores de Combustión Interna</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f5f5f5; color: #222; }
+  nav { display: flex; background: #1a1a1a; border-bottom: 2px solid #e05020; flex-wrap: wrap; }
+  nav a { padding: 14px 22px; font-size: 14px; color: #ccc; text-decoration: none; cursor: pointer; border-right: 1px solid #333; transition: background 0.2s; }
+  nav a:hover, nav a.active { background: #333; color: #fff; }
+  .hero { background: #111; color: white; padding: 60px 40px; text-align: center; }
+  .hero h1 { font-size: 32px; font-weight: bold; margin-bottom: 12px; }
+  .hero p { font-size: 16px; color: #aaa; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+  .page { display: none; padding: 32px; }
+  #inicio { display: block; }
+  .section-title { font-size: 22px; font-weight: bold; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: #555; margin-bottom: 24px; line-height: 1.7; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 32px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
+  .card h3 { font-size: 15px; font-weight: bold; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: #666; line-height: 1.6; }
+  .card-icon { font-size: 26px; margin-bottom: 10px; }
+  .accent { border-left: 4px solid #e05020; padding: 16px 20px; background: #fff; border-radius: 0 8px 8px 0; margin-bottom: 16px; }
+  .accent h3 { font-size: 15px; font-weight: bold; margin-bottom: 6px; }
+  .accent p { font-size: 13px; color: #555; line-height: 1.6; }
+  .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .part { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px; text-align: center; }
+  .part-icon { font-size: 24px; margin-bottom: 6px; }
+  .part span { font-size: 13px; font-weight: bold; color: #333; }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .step { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+  .step-num { min-width: 34px; height: 34px; background: #1a1a1a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; }
+  .step-text h4 { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+  .step-text p { font-size: 13px; color: #555; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="active" onclick="show('inicio', this)">Inicio</a>
+  <a onclick="show('tipos', this)">Tipos de motores</a>
+  <a onclick="show('partes', this)">Partes del motor</a>
+  <a onclick="show('mantenimiento', this)">Mantenimiento</a>
+</nav>
+
+<div id="inicio">
+  <div class="hero">
+    <h1>Motores de Combustión Interna</h1>
+    <p>Explora cómo funcionan, sus tipos, componentes principales y cómo mantenerlos en óptimas condiciones.</p>
+  </div>
+  <div style="padding: 32px;">
+    <p class="section-title">¿Qué es un motor de combustión interna?</p>
+    <p class="section-sub">Un motor de combustión interna (MCI) es una máquina que convierte la energía química del combustible en energía mecánica mediante la ignición de una mezcla de aire y combustible dentro de los cilindros. Esta energía mueve los pistones, que a su vez hacen girar el cigüeñal para generar movimiento.</p>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🔥</div><h3>Combustión</h3><p>La quema controlada del combustible genera la fuerza que mueve los pistones.</p></div>
+      <div class="card"><div class="card-icon">⚙️</div><h3>Mecánica</h3><p>El movimiento lineal de los pistones se transforma en movimiento rotativo.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>Energía</h3><p>La energía química del combustible se convierte en energía cinética útil.</p></div>
+      <div class="card"><div class="card-icon">📈</div><h3>Eficiencia</h3><p>Los motores modernos alcanzan eficiencias térmicas de hasta un 40%.</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="tipos" class="page">
+  <div style="padding: 32px;">
+    <p class="section-title">Tipos de motores</p>
+    <p class="section-sub">Los motores de combustión interna se clasifican según su ciclo de trabajo, número de cilindros y disposición.</p>
+    <div class="accent" style="border-left-color: #e05020;"><h3>Motor de 4 tiempos (Otto)</h3><p>El más común en automóviles. Sus fases son: admisión, compresión, explosión y escape. Utiliza gasolina como combustible y bujías para la ignición.</p></div>
+    <div class="accent" style="border-left-color: #0077aa;"><h3>Motor Diésel</h3><p>Comprime el aire hasta tal punto que la temperatura enciende el combustible sola, sin bujía. Más eficiente y usado en camiones, autobuses y maquinaria pesada.</p></div>
+    <div class="accent" style="border-left-color: #aa7700;"><h3>Motor de 2 tiempos</h3><p>Completa un ciclo en una sola vuelta del cigüeñal. Más simple y ligero, usado en motosierras, motos pequeñas y equipos portátiles.</p></div>
+    <div class="accent" style="border-left-color: #339900;"><h3>Motor Wankel (rotativo)</h3><p>Usa un rotor triangular en lugar de pistones. Compacto y suave, fue famoso en autos Mazda, aunque tiene menor eficiencia de combustible.</p></div>
+  </div>
+</div>
+
+<div id="partes" class="page">
+  <div style="padding: 32px;">
+    <p class="section-title">Partes principales del motor</p>
+    <p class="section-sub">Cada componente cumple una función específica para que el motor opere correctamente.</p>
+    <div class="parts-grid">
+      <div class="part"><div class="part-icon">🔵</div><span>Cilindro</span></div>
+      <div class="part"><div class="part-icon">⬆️</div><span>Pistón</span></div>
+      <div class="part"><div class="part-icon">🔄</div><span>Cigüeñal</span></div>
+      <div class="part"><div class="part-icon">🎛️</div><span>Árbol de levas</span></div>
+      <div class="part"><div class="part-icon">⚡</div><span>Bujía</span></div>
+      <div class="part"><div class="part-icon">💧</div><span>Carburador</span></div>
+      <div class="part"><div class="part-icon">🌬️</div><span>Válvulas</span></div>
+      <div class="part"><div class="part-icon">🔧</div><span>Biela</span></div>
+      <div class="part"><div class="part-icon">🌡️</div><span>Radiador</span></div>
+      <div class="part"><div class="part-icon">🛢️</div><span>Carter de aceite</span></div>
+      <div class="part"><div class="part-icon">🖥️</div><span>Culata</span></div>
+      <div class="part"><div class="part-icon">📦</div><span>Bloque motor</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="mantenimiento" class="page">
+  <div style="padding: 32px;">
+    <p class="section-title">Mantenimiento del motor</p>
+    <p class="section-sub">Un buen mantenimiento preventivo prolonga la vida útil del motor y evita fallas costosas.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Cambio de aceite</h4><p>Reemplazar el aceite de motor cada 5,000–10,000 km según el fabricante.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><h4>Filtro de aire</h4><p>Revisar y cambiar el filtro de aire cada 15,000–30,000 km.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Bujías</h4><p>Inspeccionar las bujías cada 30,000 km. Unas bujías en mal estado causan arranque difícil y mayor consumo.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><h4>Líquido refrigerante</h4><p>Verificar el nivel regularmente para evitar sobrecalentamiento.</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text"><h4>Correa de distribución</h4><p>Cambiar entre 60,000 y 100,000 km. Su rotura puede causar daños irreparables.</p></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-text"><h4>Líquido de frenos y transmisión</h4><p>Revisar periódicamente para asegurar el funcionamiento seguro del vehículo.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.page, #inicio').forEach(function(p) { p.style.display = 'none'; });
+  document.querySelectorAll('nav a').forEach(function(a) { a.classList.remove('active'); });
+  document.getElementById(id).style.display = 'block';
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
